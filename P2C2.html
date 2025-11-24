@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reduce tu Huella de Carbono desde Casa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .progress-bar {
+            transition: width 0.8s ease-in-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .eco-icon {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Header -->
+    <header class="hero-gradient text-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <i class="fas fa-leaf text-2xl"></i>
+                <h1 class="text-2xl font-bold">EcoVida</h1>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-4 font-medium">
+                <a href="#inicio" class="hover:underline py-2 transition-colors">Inicio</a>
+                <a href="#acciones" class="hover:underline py-2 transition-colors">Acciones</a>
+                <a href="#guia" class="hover:underline py-2 transition-colors">Guía Práctica</a>
+                <a href="#recursos" class="hover:underline py-2 transition-colors">Recursos</a>
+                <a href="#calculadora" class="hover:underline py-2 transition-colors">Calculadora</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Hero -->
+        <section id="inicio" class="max-w-6xl mx-auto px-4 py-12 fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold uppercase tracking-wide mb-4">
+                        <i class="fas fa-seedling mr-2"></i> Objetivo Sostenible
+                    </span>
+                    <h2 class="text-4xl font-bold leading-tight mb-6">Reduce tu huella de carbono desde casa</h2>
+                    <p class="text-lg text-slate-600 mb-8">
+                        Pequeñas acciones en tu día a día pueden generar un gran impacto positivo en el medio ambiente. 
+                        Descubre cómo reducir tus emisiones de CO₂ con cambios simples y efectivos.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#acciones" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition-colors">
+                            Comenzar ahora
+                        </a>
+                        <a href="#calculadora" class="bg-white hover:bg-slate-100 text-emerald-700 font-semibold px-6 py-3 rounded-lg shadow border border-emerald-200 transition-colors">
+                            Calcular mi huella
+                        </a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Persona sosteniendo una planta" 
+                             class="rounded-2xl shadow-lg w-full">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-lg max-w-xs">
+                            <div class="flex items-center space-x-2 text-emerald-600 mb-2">
+                                <i class="fas fa-chart-line"></i>
+                                <span class="font-bold">-25%</span>
+                            </div>
+                            <p class="text-sm text-slate-600">Reducción promedio de emisiones con nuestras recomendaciones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Beneficios -->
+        <section class="bg-white py-12 section-hidden" id="beneficios">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">¿Por qué reducir tu huella de carbono?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-6 card-hover">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 flex items-center justify-center">
+                            <i class="fas fa-globe-americas text-2xl eco-icon"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Protege el planeta</h3>
+                        <p class="text-slate-600">Contribuye a frenar el cambio climático y preservar los ecosistemas para las futuras generaciones.</p>
+                    </div>
+                    <div class="text-center p-6 card-hover">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 flex items-center justify-center">
+                            <i class="fas fa-wallet text-2xl eco-icon"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Ahorra dinero</h3>
+                        <p class="text-slate-600">Reduce tus facturas de energía y agua con prácticas más eficientes y sostenibles.</p>
+                    </div>
+                    <div class="text-center p-6 card-hover">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 flex items-center justify-center">
+                            <i class="fas fa-heart text-2xl eco-icon"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Mejora tu salud</h3>
+                        <p class="text-slate-600">Optar por transporte activo y alimentación sostenible beneficia tu bienestar físico y mental.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Acciones -->
+        <section id="acciones" class="max-w-6xl mx-auto px-4 py-12 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Acciones prácticas para reducir tu huella</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Pequeños cambios en tus hábitos diarios pueden marcar una gran diferencia. Empieza con estas acciones accesibles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-bicycle text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Transporte</h3>
+                    <p class="text-slate-600 text-sm mb-4">Reduce viajes en auto, usa bicicleta o transporte público.</p>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Planifica tus viajes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Teletrabaja cuando sea posible</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-yellow-100 flex items-center justify-center">
+                        <i class="fas fa-bolt text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Energía</h3>
+                    <p class="text-slate-600 text-sm mb-4">Optimiza el consumo energético en tu hogar.</p>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Cambia a bombillas LED</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Desconecta equipos en standby</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-purple-100 flex items-center justify-center">
+                        <i class="fas fa-shopping-bag text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Consumo</h3>
+                    <p class="text-slate-600 text-sm mb-4">Adopta hábitos de compra más responsables.</p>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Compra productos locales</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Reduce el embalaje</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-red-100 flex items-center justify-center">
+                        <i class="fas fa-utensils text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Alimentación</h3>
+                    <p class="text-slate-600 text-sm mb-4">Modifica tu dieta para reducir emisiones.</p>
+                    <ul class="text-slate-600 text-sm space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Consume más vegetales</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-emerald-500 mt-1 mr-2 text-xs"></i>
+                            <span>Evita el desperdicio</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 rounded-2xl p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">¿Sabías que...?</h3>
+                    <p class="text-slate-700 mb-4">
+                        Si todos cambiáramos solo una bombilla tradicional por una LED, se evitaría la emisión de 
+                        millones de toneladas de CO₂ anualmente. Las pequeñas acciones realmente suman.
+                    </p>
+                    <div class="flex items-center text-emerald-700 font-semibold">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        <span>El cambio comienza contigo</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Bombillas LED ecológicas" 
+                         class="rounded-xl shadow-md w-full max-w-md">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Checklist Interactivo -->
+        <section class="bg-white py-12 section-hidden" id="checklist">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-slate-50 rounded-2xl p-8 shadow-sm">
+                    <h2 class="text-3xl font-bold text-center mb-2">Checklist de progreso</h2>
+                    <p class="text-slate-600 text-center mb-8">Marca las acciones que ya realizas para ver tu progreso</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start space-x-3 p-4 rounded-lg bg-white border border-slate-200">
+                            <input type="checkbox" id="transporte" class="mt-1 w-5 h-5 rounded border-2 border-slate-300 text-emerald-600 focus:ring-emerald-500 checklist-item">
+                            <div>
+                                <label for="transporte" class="font-medium cursor-pointer">Uso bicicleta, camino o transporte público</label>
+                                <p class="text-slate-500 text-sm mt-1">Transporte sostenible</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-4 rounded-lg bg-white border border-slate-200">
+                            <input type="checkbox" id="energia" class="mt-1 w-5 h-5 rounded border-2 border-slate-300 text-emerald-600 focus:ring-emerald-500 checklist-item">
+                            <div>
+                                <label for="energia" class="font-medium cursor-pointer">Uso bombillas LED y apago equipos en standby</label>
+                                <p class="text-slate-500 text-sm mt-1">Ahorro energético</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-4 rounded-lg bg-white border border-slate-200">
+                            <input type="checkbox" id="consumo" class="mt-1 w-5 h-5 rounded border-2 border-slate-300 text-emerald-600 focus:ring-emerald-500 checklist-item">
+                            <div>
+                                <label for="consumo" class="font-medium cursor-pointer">Compro productos locales y reduzco embalaje</label>
+                                <p class="text-slate-500 text-sm mt-1">Consumo responsable</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-4 rounded-lg bg-white border border-slate-200">
+                            <input type="checkbox" id="alimentacion" class="mt-1 w-5 h-5 rounded border-2 border-slate-300 text-emerald-600 focus:ring-emerald-500 checklist-item">
+                            <div>
+                                <label for="alimentacion" class="font-medium cursor-pointer">Incorporo más comidas basadas en plantas</label>
+                                <p class="text-slate-500 text-sm mt-1">Alimentación sostenible</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 border border-slate-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-slate-600">Tu progreso</span>
+                            <span class="font-bold text-emerald-600" id="progress-percent">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3">
+                            <div class="bg-emerald-500 h-3 rounded-full progress-bar" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-slate-500 text-sm mt-4 text-center" id="progress-message">¡Comienza marcando las acciones que ya realizas!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Guía Práctica -->
+        <section id="guia" class="max-w-6xl mx-auto px-4 py-12 section-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Guía práctica paso a paso</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Evalúa tu punto de partida</h3>
+                                <p class="text-slate-600 mt-1">Usa una calculadora de huella de carbono online para identificar las áreas de mayor impacto en tu estilo de vida.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Prioriza acciones fáciles</h3>
+                                <p class="text-slate-600 mt-1">Comienza con cambios simples: cambia bombillas, reduce el consumo de carne una vez por semana, y optimiza el transporte.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Establece metas realistas</h3>
+                                <p class="text-slate-600 mt-1">Define objetivos alcanzables para los próximos 3 meses. Pequeños logros te motivarán a continuar.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold">4</div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Comparte y motiva</h3>
+                                <p class="text-slate-600 mt-1">Habla con amigos o crea un reto para impulsar acciones colectivas. Juntos logramos más.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Persona escribiendo en un cuaderno con plantas de fondo" 
+                             class="rounded-2xl shadow-lg w-full">
+                        <div class="absolute -bottom-6 -left-6 bg-emerald-600 text-white p-5 rounded-2xl shadow-lg max-w-xs">
+                            <h4 class="font-bold mb-2">Meta de 3 meses</h4>
+                            <ul class="text-sm space-y-1">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check mr-2"></i>
+                                    <span>Cambiar a LED en habitaciones principales</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check mr-2"></i>
+                                    <span>Reducir 1 viaje en coche a la semana</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check mr-2"></i>
+                                    <span>Cocinar 2 comidas basadas en plantas por semana</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Calculadora -->
+        <section id="calculadora" class="bg-slate-100 py-12 section-hidden">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="text-3xl font-bold text-center mb-2">Calcula tu huella de carbono</h2>
+                    <p class="text-slate-600 text-center mb-8">Descubre cuántas toneladas de CO₂ produces anualmente</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="mb-6">
+                                <label class="block text-slate-700 font-medium mb-2">Transporte mensual (km)</label>
+                                <input type="range" min="0" max="2000" value="800" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" id="transporte-slider">
+                                <div class="flex justify-between text-slate-500 text-sm mt-1">
+                                    <span>0 km</span>
+                                    <span id="transporte-value">800 km</span>
+                                    <span>2000 km</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-slate-700 font-medium mb-2">Consumo eléctrico mensual (kWh)</label>
+                                <input type="range" min="0" max="1000" value="350" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" id="energia-slider">
+                                <div class="flex justify-between text-slate-500 text-sm mt-1">
+                                    <span>0 kWh</span>
+                                    <span id="energia-value">350 kWh</span>
+                                    <span>1000 kWh</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-slate-700 font-medium mb-2">Consumo de carne (veces por semana)</label>
+                                <input type="range" min="0" max="14" value="7" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider" id="carne-slider">
+                                <div class="flex justify-between text-slate-500 text-sm mt-1">
+                                    <span>0</span>
+                                    <span id="carne-value">7</span>
+                                    <span>14</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-50 rounded-xl p-6 flex flex-col items-center justify-center">
+                            <div class="text-center mb-6">
+                                <div class="text-5xl font-bold text-emerald-600 mb-2" id="resultado-co2">8.2</div>
+                                <div class="text-slate-600">toneladas de CO₂ anuales</div>
+                            </div>
+                            
+                            <div class="w-full bg-slate-200 rounded-full h-3 mb-4">
+                                <div class="bg-emerald-500 h-3 rounded-full" id="resultado-bar" style="width: 65%"></div>
+                            </div>
+                            
+                            <div class="text-slate-600 text-sm text-center mb-6" id="resultado-texto">
+                                Estás por encima del promedio mundial (4.8 toneladas)
+                            </div>
+                            
+                            <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-lg w-full transition-colors" id="recomendaciones-btn">
+                                Ver recomendaciones personalizadas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Recursos -->
+        <section id="recursos" class="max-w-6xl mx-auto px-4 py-12 section-hidden">
+            <h2 class="text-3xl font-bold text-center mb-12">Recursos y herramientas útiles</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-emerald-100 flex items-center justify-center">
+                        <i class="fas fa-calculator text-emerald-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3">Calculadoras de huella</h3>
+                    <p class="text-slate-600 mb-4">Herramientas online para calcular tu impacto ambiental exacto.</p>
+                    <a href="https://www.footprintcalculator.org/" target="_blank" class="text-emerald-600 font-medium hover:underline inline-flex items-center">
+                        Explorar calculadoras
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-book text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3">Guías de eficiencia</h3>
+                    <p class="text-slate-600 mb-4">Aprende a optimizar el consumo energético en tu hogar.</p>
+                    <a href="https://www.iea.org/" target="_blank" class="text-emerald-600 font-medium hover:underline inline-flex items-center">
+                        Ver guías
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm p-6 card-hover">
+                    <div class="w-12 h-12 mb-4 rounded-lg bg-purple-100 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3">Consumo responsable</h3>
+                    <p class="text-slate-600 mb-4">Directorio de marcas y productos sostenibles.</p>
+                    <a href="https://www.fairtrade.net/" target="_blank" class="text-emerald-600 font-medium hover:underline inline-flex items-center">
+                        Descubrir opciones
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-gradient-to-r from-emerald-500 to-green-500 rounded-2xl p-8 text-white text-center">
+                <h3 class="text-2xl font-bold mb-4">¿Listo para hacer la diferencia?</h3>
+                <p class="max-w-2xl mx-auto mb-6">Comienza hoy mismo con acciones simples y únete a la comunidad de personas que ya están reduciendo su impacto ambiental.</p>
+                <button class="bg-white text-emerald-600 hover:bg-slate-100 font-semibold py-3 px-8 rounded-lg transition-colors" id="comenzar-btn">
+                    Comenzar mi viaje ecológico
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-200 pt-12 pb-6">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-leaf text-2xl text-emerald-400"></i>
+                        <span class="text-xl font-bold text-white">EcoVida</span>
+                    </div>
+                    <p class="text-slate-400">
+                        Pequeñas acciones acumuladas producen grandes cambios. ¡Comienza hoy!
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Enlaces rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-slate-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#acciones" class="text-slate-400 hover:text-white transition-colors">Acciones</a></li>
+                        <li><a href="#guia" class="text-slate-400 hover:text-white transition-colors">Guía práctica</a></li>
+                        <li><a href="#calculadora" class="text-slate-400 hover:text-white transition-colors">Calculadora</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Recursos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://www.footprintcalculator.org/" target="_blank" class="text-slate-400 hover:text-white transition-colors">Calculadoras</a></li>
+                        <li><a href="https://www.iea.org/" target="_blank" class="text-slate-400 hover:text-white transition-colors">Guías prácticas</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Contacto</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-emerald-400 mr-2"></i>
+                            <span class="text-slate-400">info@ecovida.org</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-emerald-400 mr-2"></i>
+                            <span class="text-slate-400">+1 234 567 890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-emerald-400 mr-2"></i>
+                            <span class="text-slate-400">Ciudad Sostenible</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-700 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-400 text-sm mb-4 md:mb-0">
+                    © 2023 EcoVida. Todos los derechos reservados.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad para el checklist
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.checklist-item');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercent = document.getElementById('progress-percent');
+            const progressMessage = document.getElementById('progress-message');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+            
+            function updateProgress() {
+                const checkedCount = document.querySelectorAll('.checklist-item:checked').length;
+                const totalCount = checkboxes.length;
+                const progress = (checkedCount / totalCount) * 100;
+                
+                progressBar.style.width = `${progress}%`;
+                progressPercent.textContent = `${Math.round(progress)}%`;
+                
+                // Actualizar mensaje según el progreso
+                if (progress === 0) {
+                    progressMessage.textContent = "¡Comienza marcando las acciones que ya realizas!";
+                } else if (progress < 50) {
+                    progressMessage.textContent = "¡Buen comienzo! Sigue implementando más acciones.";
+                } else if (progress < 100) {
+                    progressMessage.textContent = "¡Vas por buen camino! Ya estás a mitad del recorrido.";
+                } else {
+                    progressMessage.textContent = "¡Felicidades! Estás implementando todas las acciones recomendadas.";
+                }
+            }
+            
+            // Funcionalidad para la calculadora
+            const sliders = document.querySelectorAll('.slider');
+            const transporteValue = document.getElementById('transporte-value');
+            const energiaValue = document.getElementById('energia-value');
+            const carneValue = document.getElementById('carne-value');
+            const resultadoCo2 = document.getElementById('resultado-co2');
+            const resultadoBar = document.getElementById('resultado-bar');
+            const resultadoTexto = document.getElementById('resultado-texto');
+            
+            sliders.forEach(slider => {
+                slider.addEventListener('input', updateCalculator);
+            });
+            
+            function updateCalculator() {
+                // Actualizar valores mostrados
+                transporteValue.textContent = document.getElementById('transporte-slider').value + ' km';
+                energiaValue.textContent = document.getElementById('energia-slider').value + ' kWh';
+                carneValue.textContent = document.getElementById('carne-slider').value;
+                
+                // Calcular huella de carbono (fórmula simplificada)
+                const transporte = parseInt(document.getElementById('transporte-slider').value);
+                const energia = parseInt(document.getElementById('energia-slider').value);
+                const carne = parseInt(document.getElementById('carne-slider').value);
+                
+                // Fórmula simplificada para el cálculo
+                let co2 = (transporte * 0.0002) + (energia * 0.0005) + (carne * 0.1);
+                co2 = Math.max(0.5, Math.min(15, co2)); // Limitar entre 0.5 y 15 toneladas
+                
+                resultadoCo2.textContent = co2.toFixed(1);
+                
+                // Actualizar barra de progreso (porcentaje basado en el máximo de 15 toneladas)
+                const porcentaje = (co2 / 15) * 100;
+                resultadoBar.style.width = `${porcentaje}%`;
+                
+                // Actualizar texto según el resultado
+                if (co2 < 4) {
+                    resultadoTexto.textContent = "¡Excelente! Estás por debajo del promedio mundial (4.8 toneladas)";
+                    resultadoBar.className = "bg-green-500 h-3 rounded-full";
+                } else if (co2 < 8) {
+                    resultadoTexto.textContent = "Estás cerca del promedio mundial (4.8 toneladas)";
+                    resultadoBar.className = "bg-yellow-500 h-3 rounded-full";
+                } else {
+                    resultadoTexto.textContent = "Estás por encima del promedio mundial (4.8 toneladas)";
+                    resultadoBar.className = "bg-red-500 h-3 rounded-full";
+                }
+            }
+            
+            // Inicializar la calculadora
+            updateCalculator();
+            
+            // Funcionalidad para el botón de recomendaciones
+            document.getElementById('recomendaciones-btn').addEventListener('click', function() {
+                alert("Basado en tu huella de carbono, te recomendamos:\n\n1. Reducir el uso del automóvil utilizando transporte público o bicicleta\n2. Cambiar a bombillas LED en tu hogar\n3. Incorporar más comidas vegetarianas a tu dieta semanal");
+            });
+            
+            // Funcionalidad para el botón de comenzar
+            document.getElementById('comenzar-btn').addEventListener('click', function() {
+                // Desplazarse a la sección de acciones
+                document.getElementById('acciones').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Animación de aparición al hacer scroll
+            const sections = document.querySelectorAll('.section-hidden');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('section-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
